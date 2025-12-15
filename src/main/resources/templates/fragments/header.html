@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="header">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} ?: 'ZunZum Collectibles'">ZunZum Collectibles</title>
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Seus CSS com @{} do Thymeleaf -->
+    <link th:href="@{/css/footerEheader.css}" rel="stylesheet">
+
+    <link th:href="@{/css/temas.css}" rel="stylesheet">
+</th:block>
+
+<!-- Navbar superior + barra de busca -->
+<th:block th:fragment="topbar">
+    <nav class="navbar navbar-expand-sm navbar-light fixed-top" style="background-color:#f1a1a1;" id="top-bar">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-3" th:href="@{/}"><img th:src="@{/img/logo png.png}" alt="logo" width="150"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="mynavbar">
+                <form class="d-flex ms-5" th:action="@{/busca}" method="get">
+                    <input class="form-control bg-danger-subtle" type="text" name="q" placeholder="Buscar">
+                    <button class="btn bg-danger-subtle" type="submit"><i class="bi bi-search"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="links-navbar me-5" id="links">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="#" target="_blank"><i class="bi bi-facebook fs-4"></i></a></li>
+                <li class="nav-item"><a class="nav-link" href="#" target="_blank"><i class="bi bi-instagram fs-4"></i></a></li>
+                <li class="nav-item"><a class="nav-link" href="#" target="_blank"><i class="bi bi-twitter-x fs-4"></i></a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/login" id="userLoginOut">
+                        <i class="bi bi-person-circle fs-4"></i>
+                        <span class="d-none">Login</span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+    </nav>
+</th:block>
+
+<!-- Barra de categorias -->
+<th:block th:fragment="categorybar">
+    <nav class="navbar navbar-expand-lg bg-danger-subtle" style="padding-top: 90px;" id="barra-produtos">
+        <div class="container justify-content-center">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSecondary">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSecondary">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}">Todos</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Card Games</a>
+                        <ul class="dropdown-menu bg-danger-subtle">
+                            <li><a class="dropdown-item" th:href="@{/categoria/magic}">Magic</a></li>
+                            <li><a class="dropdown-item" th:href="@{/categoria/pokemon}">Pokémon</a></li>
+                            <li><a class="dropdown-item" th:href="@{/categoria/yugioh}">Yu-Gi-Oh</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/categoria/action-figure}">Action Figure</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/categoria/console-retro}">Console Retro</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/categoria/hq}">HQs</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/categoria/manga}">Mangás</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</th:block>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}"></head>
+
+<body id="topo">
+<!-- Topbar + Barra de categorias -->
+<th:block th:replace="~{fragments/header :: topbar}" />
+<th:block th:replace="~{fragments/header :: categorybar}" />
+
+<!-- Conteúdo principal -->
+<main class="container my-5 pt-5">
+    <h1 class="display-4 text-center mb-5">Bem-vindo à ZunZum Collectibles!</h1>
+    <p class="lead text-center">O maior marketplace de cartas e itens colecionáveis do Brasil.</p>
+    <!-- Seu conteúdo aqui -->
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+</main>
+
+<!-- Footer -->
+<th:block th:replace="~{fragments/footer :: footer}" />
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* Transição suave para body e header */
+body {
+  transition: background-color 0.5s, color 0.5s;
+}
+
+/* Tema escuro igual navbar-dark */
+body.dark-mode {
+  background-color: #212529 !important; /* mesma cor do bg-dark do Bootstrap */
+  color: #f8f9fa !important; /* mesma cor do texto do navbar-dark */
+}
+
+/* Header escuro */
+body.dark-mode #mainHeader {
+  background-color: #212529 !important;
+  color: #f8f9fa !important;
+}
+
+/* Links do header no modo escuro */
+body.dark-mode #mainHeader .nav-link {
+  color: #f8f9fa !important;
+}
+
+body.dark-mode #mainHeader .nav-link:hover {
+  color: #adb5bd !important; /* cor clara ao passar o mouse */
+
+}
+
+/* Botão de tema escuro */
+body.dark-mode #toggleTheme {
+  background-color: #343a40 !important; /* tom um pouco mais claro que bg-dark */
+  color: #f8f9fa !important;
+}

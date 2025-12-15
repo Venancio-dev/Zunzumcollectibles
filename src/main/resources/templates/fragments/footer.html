@@ -1,0 +1,67 @@
+<th:block th:fragment="footer" xmlns:th="http://www.w3.org/1999/xhtml">
+    <footer class="footer" role="contentinfo" aria-label="Rodapé do site">
+        <div class="footer-container">
+            <div class="footer-logo-area">
+                <div class="logo-placeholder">
+                    <span><img th:src="@{/img/logo png.png}" alt="logo_footer" width="280" style="margin-left: 50px;"></span>
+                </div>
+                <p class="footer-description">
+                    A melhor plataforma para anunciar, comprar e vender itens colecionáveis.
+                    Conectando colecionadores de todo o Brasil!
+                </p>
+            </div>
+            <div class="footer-links">
+                <h4>Links rápidos</h4>
+                <ul>
+                    <li><a th:href="@{/anuncios}">Anúncios</a></li>
+                    <li><a th:href="@{/categorias}">Categorias</a></li>
+                    <li><a th:href="@{/anunciar}">Vender item</a></li>
+                    <li><a th:href="@{/sobre}">Sobre nós</a></li>
+                    <li><a th:href="@{/contato}">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p><strong>Email:</strong> <a href="mailto:contato@zunzum.com">contato@zunzum.com</a></p>
+                <p><strong>Telefone:</strong> <a href="tel:+550000000000">(00) 0000-0000</a></p>
+                <p><strong>Endereço:</strong> Rua dos Colecionadores, 42 - São Paulo, SP</p>
+            </div>
+            <div class="footer-social">
+                <h4>Siga-nos</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook fs-2"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram fs-2"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x fs-3"></i></a>
+                </div>
+            </div>
+            <a href="#topo" class="voltar-topo"><i class="bi bi-house-fill fs-1 text-light"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> ZunZum Collectibles — Todos os direitos reservados.</p>
+            <p style="margin-right: 100px;">
+                Desenvolvido por
+                <a href="https://seuportfolio.dev" target="_blank">João Vitor Venancio</a>,
+                <a href="https://seuportfolio.dev" target="_blank">Paulo Victor</a>,
+                <a href="https://seuportfolio.dev" target="_blank">Vinícius Farias</a>,
+                <a href="https://seuportfolio.dev" target="_blank">Luís Felipe</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Botão tema + Scripts -->
+    <button id="toggleTheme" class="btn btn-light position-fixed bottom-0 end-0 m-3 shadow rounded-circle p-3" title="Alternar tema">
+        <i class="bi bi-sun-fill fs-4"></i>
+    </button>
+    <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+    <script src="/js/firebaseConfig.js"></script>
+    <script src="/js/script.js"></script>
+    <script th:src="@{/js/barraDeProdutos.js}"></script>
+    <script th:src="@{/js/temas.js}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Atualiza o ano automaticamente -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</th:block>
