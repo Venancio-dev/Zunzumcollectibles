@@ -223,7 +223,7 @@ const updateUI = (user) => {
         userInOut.innerHTML = icon + loginSpan;
 
         // Atualiza o link para o login (embora o JS trate o clique)
-        userInOut.href = '/login';
+        /*userInOut.href = '/login';*/
         userInOut.title = `Fazer login usando o Google`;
 
         // Oculta elementos quando usuário NÃO logado

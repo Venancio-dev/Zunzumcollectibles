@@ -1,29 +1,112 @@
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/header :: header}"></head>
-
 <body id="topo">
+
 <!-- Topbar + Barra de categorias -->
 <th:block th:replace="~{fragments/header :: topbar}" />
 <th:block th:replace="~{fragments/header :: categorybar}" />
 
 <!-- Conteúdo principal -->
 <main class="container my-5 pt-5">
-    <h1 class="display-4 text-center mb-5">Bem-vindo à ZunZum Collectibles!</h1>
-    <p class="lead text-center">O maior marketplace de cartas e itens colecionáveis do Brasil.</p>
-    <!-- Seu conteúdo aqui -->
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
+    <h1 class="display-4 text-center mb-4 fw-bold text-pink">Bem-vindo à Zunzun Collectibles!</h1>
+    <p class="lead text-center text-muted mb-5">O maior marketplace de cartas e itens colecionáveis do Brasil</p>
+
+    <!-- Botão Divulgar (mantido exatamente como você tinha) -->
+    <div class="text-center my-5 py-5">
+        <h2 class="mb-4" style="color: #ff1493;">Tem uma carta especial na coleção?</h2>
+        <p class="lead text-muted mb-5">Mostre para a comunidade Zunzun Collectibles!</p>
+        <a th:href="@{/anuncios/novo}"
+           class="btn btn-lg px-5 py-3 shadow-lg"
+           style="background: linear-gradient(135deg, #ff69b4, #ff1493); color: white; border: none; border-radius: 50px; font-weight: bold; font-size: 1.3rem;">
+            <i class="bi bi-plus-circle-fill me-2"></i> Divulgar Minha Carta Agora
+        </a>
+    </div>
+
+    <!-- Seção Pokémon TCG -->
+    <h3 class="text-center mb-4 text-pink">Pokémon TCG</h3>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-5">
+        <div class="col" th:each="anuncio : ${pokemonAnuncios}">
+            <div class="card card-anuncio h-100 shadow-sm">
+                <img th:src="${anuncio.urlFoto}"
+                     th:alt="${anuncio.nomeCarta}"
+                     class="card-img-top"
+                     style="height: 180px; object-fit: contain; padding: 10px; background: #f8f9fa;">
+                <div class="card-body text-center d-flex flex-column">
+                    <h6 class="card-title mb-2" th:text="${anuncio.nomeCarta}">Nome da Carta</h6>
+                    <p class="card-text text-muted small mb-3" th:text="${anuncio.jogo}">Jogo</p>
+                    <a th:href="@{/anuncios/{id}(id=${anuncio.id})}"
+                       class="btn btn-sm btn-outline-pink mt-auto">
+                        Ver Detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(pokemonAnuncios)}" class="col-12 text-center py-5">
+            <p class="text-muted fs-5">Ainda não há anúncios de Pokémon...</p>
+            <a th:href="@{/anuncios/novo}" class="btn btn-outline-pink mt-3">
+                Seja o primeiro a anunciar!
+            </a>
+        </div>
+    </div>
+
+    <!-- Seção Magic: The Gathering -->
+    <h3 class="text-center mb-4 text-pink">Magic: The Gathering</h3>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-5">
+        <div class="col" th:each="anuncio : ${magicAnuncios}">
+            <div class="card card-anuncio h-100 shadow-sm">
+                <img th:src="${anuncio.urlFoto}"
+                     th:alt="${anuncio.nomeCarta}"
+                     class="card-img-top"
+                     style="height: 180px; object-fit: contain; padding: 10px; background: #f8f9fa;">
+                <div class="card-body text-center d-flex flex-column">
+                    <h6 class="card-title mb-2" th:text="${anuncio.nomeCarta}">Nome da Carta</h6>
+                    <p class="card-text text-muted small mb-3" th:text="${anuncio.jogo}">Jogo</p>
+                    <a th:href="@{/anuncios/{id}(id=${anuncio.id})}"
+                       class="btn btn-sm btn-outline-pink mt-auto">
+                        Ver Detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(magicAnuncios)}" class="col-12 text-center py-5">
+            <p class="text-muted fs-5">Ainda não há anúncios de Magic...</p>
+            <a th:href="@{/anuncios/novo}" class="btn btn-outline-pink mt-3">
+                Seja o primeiro a anunciar!
+            </a>
+        </div>
+    </div>
+
+    <!-- Seção Yu-Gi-Oh! -->
+    <h3 class="text-center mb-4 text-pink">Yu-Gi-Oh!</h3>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-5">
+        <div class="col" th:each="anuncio : ${yugiohAnuncios}">
+            <div class="card card-anuncio h-100 shadow-sm">
+                <img th:src="${anuncio.urlFoto}"
+                     th:alt="${anuncio.nomeCarta}"
+                     class="card-img-top"
+                     style="height: 180px; object-fit: contain; padding: 10px; background: #f8f9fa;">
+                <div class="card-body text-center d-flex flex-column">
+                    <h6 class="card-title mb-2" th:text="${anuncio.nomeCarta}">Nome da Carta</h6>
+                    <p class="card-text text-muted small mb-3" th:text="${anuncio.jogo}">Jogo</p>
+                    <a th:href="@{/anuncios/{id}(id=${anuncio.id})}"
+                       class="btn btn-sm btn-outline-pink mt-auto">
+                        Ver Detalhes
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div th:if="${#lists.isEmpty(yugiohAnuncios)}" class="col-12 text-center py-5">
+            <p class="text-muted fs-5">Ainda não há anúncios de Yu-Gi-Oh!...</p>
+            <a th:href="@{/anuncios/novo}" class="btn btn-outline-pink mt-3">
+                Seja o primeiro a anunciar!
+            </a>
+        </div>
+    </div>
 </main>
 
 <!-- Footer -->
 <th:block th:replace="~{fragments/footer :: footer}" />
+
 </body>
 </html>

@@ -2,7 +2,7 @@ package tech.joaovenancio.zunzumcollectibles.controller.owner;
 
 import lombok.RequiredArgsConstructor;
 import tech.joaovenancio.zunzumcollectibles.model.OwnerModel;
-import tech.joaovenancio.zunzumcollectibles.Repository.OwnerRepository;
+import tech.joaovenancio.zunzumcollectibles.repository.OwnerRepository;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
